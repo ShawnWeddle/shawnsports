@@ -52,6 +52,14 @@ export const findDoubleWinners = (arr: PlayerGameType[]) => {
   return SuperWinnerList;
 }
 
+export const LastNames = () => {
+  const HW = allWinners.filter((playerGame) => {
+    return playerGame.player.includes("-");
+  });
+  console.log(HW);
+  return HW;
+}
+
 export type PlayerGameType = {
   year: number;
   team: string;

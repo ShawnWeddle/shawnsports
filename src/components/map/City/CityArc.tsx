@@ -1,5 +1,5 @@
 import { MapArc } from "~/components/ui/map";
-import { CityData } from "./CityMarkers";
+import { CityData } from "./CityData";
 
 type ArcData = {
   id: string;
@@ -7,46 +7,48 @@ type ArcData = {
   to: [number, number];
 };
 
-export const teamMinors: [string, string, string][] = [
-  ["Toronto", "Hamilton", "Worcester"],
-  ["Montreal", "Ottawa", "Springfield MA"],
-  ["Vancouver", "Fresno", "Boise"],
-  ["New York City", "Albany", "Brooklyn"],
-  ["Newark", "Hartford", "Scranton"],
-  ["Los Angeles", "Bakersfield", "Anaheim"],
-  ["Riverside", "Las Vegas", "Anchorage"],
-  ["Chicago", "Milwaukee", "Madison"],
-  ["Miami", "Sarasota", "Charleston"],
-  ["Houston", "Austin", "Little Rock"],
-  ["Dallas", "Oklahoma City", "Fayetteville"],
-  ["Philadelphia", "Bridgeport", "Lehigh Valley"],
-  ["Atlanta", "Birmingham", "Chattanooga"],
-  ["Washington D.C.", "Richmond", "Columbia"],
-  ["Boston", "Providence", "Portland ME"],
-  ["Phoenix", "Tucson", "Prescott Valley"],
-  ["Detroit", "Grand Rapids", "Lansing"],
-  ["Seattle", "Salt Lake City", "Spokane"],
-  ["San Francisco", "San Jose", "Stockton"],
-  ["San Diego", "El Paso", "Coachella Valley"],
-  ["Tampa", "New Orleans", "Jackson"],
-  ["Minneapolis", "Des Moines", "Sioux Falls"],
-  ["Denver", "Albuquerque", "Colorado Springs"],
-  ["Baltimore", "Virginia Beach", "Greenville"],
-  ["St. Louis", "Tulsa", "Springfield MO"],
-  ["Portland OR", "Sacramento", "Reno"],
-  ["San Antonio", "Rio Grande", "Baton Rouge"],
-  ["Orlando", "Jacksonville", "Savannah"],
-  ["Indianapolis", "Hammond", "Fort Wayne"],
-  ["Pittsburgh", "Buffalo", "Harrisburg"],
-  ["Cincinnati", "Louisville", "Toledo"],
-  ["Kansas City", "Omaha", "Wichita"],
-  ["Cleveland", "Rochester", "Syracuse"],
-  ["Columbus", "Dayton", "Youngstown"],
-  ["Charlotte", "Raleigh", "Greensboro"],
-  ["Nashville", "Memphis", "Knoxville"],
+export const teamMinors: [string, string, string, string][] = [
+  ["Toronto", "Hamilton", "London", "South Bend"],
+  ["Montreal", "Ottawa", "Portland ME", "Sherbrooke"],
+  ["Vancouver", "Fresno", "Boise", "Salem"],
+  ["New York City", "Albany", "Springfield MA", "Poughkeepsie"],
+  ["Newark", "Hartford", "Scranton", "Binghamton"],
+  ["Los Angeles", "Bakersfield", "Anaheim", "Ontario"],
+  ["Riverside", "Las Vegas", "Anchorage", "Olympia"],
+  ["Chicago", "Milwaukee", "Madison", "Rockford"],
+  ["Miami", "Sarasota", "Charleston", "Baton Rouge"],
+  ["Houston", "Austin", "Little Rock", "Midland"],
+  ["Dallas", "Oklahoma City", "Fayetteville", "Lubbock"],
+  ["Philadelphia", "Bridgeport", "Lehigh Valley", "Hagerstown"],
+  ["Atlanta", "Birmingham", "Chattanooga", "Jackson"],
+  ["Washington D.C.", "Richmond", "Columbia", "Roanoke"],
+  ["Boston", "Providence", "Worcester", "Manchester"],
+  ["Phoenix", "Tucson", "Prescott Valley", "Lake Havasu"],
+  ["Detroit", "Grand Rapids", "Lansing", "Kalamazoo"],
+  ["Seattle", "Salt Lake City", "Spokane", "Kennewick"],
+  ["San Francisco", "San Jose", "Stockton", "Oxnard"],
+  ["San Diego", "El Paso", "Coachella Valley", "Oceanside"],
+  ["Tampa", "New Orleans", "Huntsville", "Shreveport"],
+  ["Minneapolis", "Des Moines", "Quad Cities", "Sioux Falls"],
+  ["Denver", "Albuquerque", "Colorado Springs", "Loveland"],
+  ["Baltimore", "Virginia Beach", "Greenville", "Biloxi"],
+  ["St. Louis", "Tulsa", "Springfield MO", "Peoria"],
+  ["Portland OR", "Sacramento", "Reno", "Eugene"],
+  ["San Antonio", "Rio Grande", "Augusta", "Corpus Christi"],
+  ["Orlando", "Jacksonville", "Savannah", "Pensacola"],
+  ["Indianapolis", "Hammond", "Fort Wayne", "Evansville"],
+  ["Pittsburgh", "Buffalo", "Harrisburg", "Erie"],
+  ["Cincinnati", "Louisville", "Toledo", "Lexington"],
+  ["Kansas City", "Omaha", "Wichita", "Amarillo"],
+  ["Cleveland", "Rochester", "Syracuse", "Utica"],
+  ["Columbus", "Dayton", "Youngstown", "Akron"],
+  ["Charlotte", "Raleigh", "Greensboro", "Wilmington NC"],
+  ["Nashville", "Memphis", "Knoxville", "Clarksville"],
 ];
 
-export const getArcData = (input: [string, string, string]): ArcData[] => {
+export const getArcData = (
+  input: [string, string, string, string]
+): ArcData[] => {
   const arcData: ArcData[] = [];
   const T1 = CityData.find((info) => {
     return info.name === input[0];
@@ -56,6 +58,9 @@ export const getArcData = (input: [string, string, string]): ArcData[] => {
   });
   const T3 = CityData.find((info) => {
     return info.name === input[2];
+  });
+  const T4 = CityData.find((info) => {
+    return info.name === input[3];
   });
 
   if (T1 && T2) {
@@ -74,10 +79,22 @@ export const getArcData = (input: [string, string, string]): ArcData[] => {
     });
   }
 
+  if (T3 && T4) {
+    arcData.push({
+      id: T3.name + T4.name,
+      from: [T3.long, T3.lat],
+      to: [T4.long, T4.lat],
+    });
+  }
+
   return arcData;
 };
 
-const CityArc = (input: [string, string, string]) => {
+export const CityDataUpd = () => {
+  CityData;
+};
+
+const CityArc = (input: [string, string, string, string]) => {
   const data = getArcData(input);
 
   return (
@@ -94,45 +111,3 @@ const CityArc = (input: [string, string, string]) => {
 };
 
 export default CityArc;
-
-/**
- * 
- * [
-  ["Toronto", "Hamilton", "South Bend", "Rockford"],
-  ["Montreal", "Ottawa", "Springfield MA"],
-  ["Vancouver", "Fresno", "Boise", "Eugene"],
-  ["New York City", "Albany", "Bridgeport"],
-  ["Newark", "Hartford", "Trenton"],
-  ["Los Angeles", "Bakersfield", "Anaheim", "Ontario"],
-  ["Riverside", "Las Vegas", "Anchorage", "Oceanside"],
-  ["Chicago", "Milwaukee", "Madison", "Green Bay"],
-  ["Miami", "Sarasota", "Charleston"],
-  ["Houston", "Austin", "Corpus Christi", "Lubbock"],
-  ["Dallas", "Oklahoma City", "Fayetteville"],
-  ["Philadelphia", "Allentown", "Scranton", "Harrisburg"],
-  ["Atlanta", "Birmingham", "Chattanooga"],
-  ["Washington D.C.", "Richmond", "Columbia", "Roanoke"],
-  ["Boston", "Providence", "Portland ME", "Manchester"],
-  ["Phoenix", "Tucson", "Prescott Valley", "Lake Havasu"],
-  ["Detroit", "Grand Rapids", "Lansing", "Kalamazoo"],
-  ["Seattle", "Salt Lake City", "Spokane", "Kennewick"],
-  ["San Francisco", "San Jose", "Stockton", "Oakland"],
-  ["San Diego", "El Paso", "McAllen", "Midland"],
-  ["Tampa", "New Orleans", "Augusta"],
-  ["Minneapolis", "Des Moines", "Quad Cities", "Sioux Falls"],
-  ["Denver", "Albuquerque", "Colorado Springs", "Loveland"],
-  ["Baltimore", "Virginia Beach", "Greenville"],
-  ["St. Louis", "Tulsa", "Springfield MO"],
-  ["Portland OR", "Sacramento", "Reno", "Salem"],
-  ["San Antonio", "Baton Rouge", "Little Rock"],
-  ["Orlando", "Jacksonville", "Savannah"],
-  ["Indianapolis", "Hammond", "Fort Wayne", "Evansville"],
-  ["Pittsburgh", "Rochester", "Syracuse", "Utica"],
-  ["Cincinnati", "Louisville", "Peoria", "Lexington"],
-  ["Kansas City", "Omaha", "Wichita", "Amarillo"],
-  ["Cleveland", "Buffalo", "Toledo", "Erie"],
-  ["Columbus", "Dayton", "Akron", "Youngstown"],
-  ["Charlotte", "Raleigh", "Greensboro", "Winston-Salem"],
-  ["Nashville", "Memphis", "Knoxville", "Clarksville"],
-];
- */

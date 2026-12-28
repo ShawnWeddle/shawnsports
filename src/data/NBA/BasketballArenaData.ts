@@ -513,14 +513,6 @@ export const WNBAArenaData: {[Key in WNBATeamType] : TeamInfoType} ={
      location: "Chicago",
      name: "Sky"
   },
-  CON: {
-    coordinates: {
-      latitude: 41.491,
-      longitude: -72.09
-    },
-     location: "Connecticut",
-     name: "Sun"
-  },
   DAL: {
     coordinates: {
       latitude: 32.731,
@@ -536,6 +528,14 @@ export const WNBAArenaData: {[Key in WNBATeamType] : TeamInfoType} ={
     },
      location: "Golden State",
      name: "Valkyries"
+  },
+  HOU: {
+    coordinates: {
+      latitude: 29.751,
+      longitude: -95.362
+    },
+     location: "Houston",
+     name: "Comets"
   },
   IND: {
     coordinates: {
@@ -555,7 +555,7 @@ export const WNBAArenaData: {[Key in WNBATeamType] : TeamInfoType} ={
   },
   LVA: {
     coordinates: {
-      latitude: 36.09,
+      latitude: 36.091,
       longitude: -115.179
     },
      location: "Las Vegas",

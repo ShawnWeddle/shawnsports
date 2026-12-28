@@ -395,7 +395,7 @@ export const AAAFieldData: {[Key in AAATeamType] : TeamInfoType} = {
       longitude: -75.684
     },
     location: "Scranton/W-B",
-    name: "RailRiders",
+    name: "Highlanders",
   },
   "AAA-OAK": {
     coordinates: {
@@ -622,7 +622,7 @@ export const AAFieldData: {[Key in AATeamType] : TeamInfoType} = {
       longitude: -97.346
     },
     location: "Wichita",
-    name: "Wind Surge",
+    name: "Turbo Tubs",
   },
   "AA-NYM": {
     coordinates: {
@@ -693,8 +693,8 @@ export const AAFieldData: {[Key in AATeamType] : TeamInfoType} = {
       latitude: 37.212,
       longitude: -93.280
     },
-    location: "Springfield",
-    name: "Cardinals",
+    location: "Ozarks",
+    name: "Springbirds",
   },
   "AA-TBR": {
     coordinates: {

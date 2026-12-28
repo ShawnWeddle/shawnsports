@@ -120,6 +120,9 @@ const sharedLocations: LeagueTeamType[][] = [
     { "league": "NBA", "team": "IND" },
     { "league": "WNBA", "team": "IND" },
   ],[
+    { "league": "NBA", "team": "HOU" },
+    { "league": "WNBA", "team": "HOU" },
+  ],[
     { "league": "NBA", "team": "CLE" },
     { "league": "AHL", "team": "AHL-CBJ" },
   ],[

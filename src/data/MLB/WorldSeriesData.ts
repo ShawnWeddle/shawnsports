@@ -2,6 +2,11 @@ import { type WorldSeriesType } from "~/types/ChampTypes"
 
 export const WorldSeriesData: WorldSeriesType[] = [
   {
+    winningTeam: "MIL",
+    losingTeam: "TBR",
+    score: "4-1",
+    year: 2026,
+  },{
     winningTeam: "LAD",
     losingTeam: "TOR",
     score: "4-3",
@@ -616,6 +621,12 @@ export const WorldSeriesData: WorldSeriesType[] = [
 
 export const ALCSData: WorldSeriesType[] = [
   {
+    winningTeam: "TBR",
+    losingTeam: "CLE",
+    score: "4-2",
+    year: 2026,
+    wonChamp: false,
+  },{
     winningTeam: "TOR",
     losingTeam: "SEA",
     score: "4-3",
@@ -962,6 +973,12 @@ export const ALCSData: WorldSeriesType[] = [
 
 export const NLCSData: WorldSeriesType[] = [
   {
+    winningTeam: "MIL",
+    losingTeam: "LAD",
+    score: "4-0",
+    year: 2026,
+    wonChamp: true,
+  },{
     winningTeam: "LAD",
     losingTeam: "MIL",
     score: "4-0",

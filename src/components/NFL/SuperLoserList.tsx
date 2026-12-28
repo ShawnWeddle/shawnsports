@@ -19,6 +19,7 @@ import {
   TableRowNoHover,
 } from "~/components/ui/table";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import {  } from "~/data/NFL/Unused/UnEditedWinnersList";
 
 const SuperLoserList: React.FC = () => {
   const [dialogOpen, setDialogOpen] = useState(false);

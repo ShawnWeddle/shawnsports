@@ -2,6 +2,11 @@ import { type GreyCupType } from "~/types/ChampTypes"
 
 export const GreyCupData: GreyCupType[] = [
   {
+    winningTeam: "EDM",
+    losingTeam: "MTL",
+    score: "37 - 30",
+    year: 2026,
+  },{
     winningTeam: "SSK",
     losingTeam: "MTL",
     score: "25 - 17",

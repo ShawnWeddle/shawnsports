@@ -109,15 +109,7 @@ export const AllNBAPicks: {[Key in NBATeamType] : {[Key in PickYearType] : PickT
           "negative",
           "HOU"
         ]
-      },{
-        nativeTeam: "NYK",
-        year: 2027,
-        history: [
-          "NYK",
-          "BRK"
-        ],
-        protection: "UP"
-    }],
+      }],
     2028: [{
         nativeTeam: "BRK",
         year: 2028,
@@ -145,19 +137,7 @@ export const AllNBAPicks: {[Key in NBATeamType] : {[Key in PickYearType] : PickT
           "BRK"
         ],
         protection: "UP"
-      },{
-        nativeTeam: "NBA",
-        year: 2029,
-        conditions: {
-          rank: "LF",
-          teams: [
-            "DAL",
-            "HOU",
-            "PHO"
-          ],
-          owner: "BRK"
-        }
-    }],
+      }],
     2030: [{
         nativeTeam: "BRK",
         year: 2030
@@ -353,10 +333,6 @@ export const AllNBAPicks: {[Key in NBATeamType] : {[Key in PickYearType] : PickT
     2031: [{
         nativeTeam: "DEN",
         year: 2031
-    },{
-        nativeTeam: "CLE",
-        year: 2031,
-        history: [ "CLE", "DEN"],
     }],
     2032: [],
     2033: [{
@@ -529,6 +505,10 @@ export const AllNBAPicks: {[Key in NBATeamType] : {[Key in PickYearType] : PickT
           "TOR",
           "LAC"
         ]
+    },{
+        nativeTeam: "CLE",
+        year: 2031,
+        history: [ "CLE", "DEN", "LAC"],
     }],
     2032: [],
     2033: [{
@@ -679,17 +659,11 @@ export const AllNBAPicks: {[Key in NBATeamType] : {[Key in PickYearType] : PickT
         ]
     }],
     2031: [{
-        nativeTeam: "MIL",
-        year: 2031
-    },{
         nativeTeam: "MIA",
         year: 2031,
         history: ["MIA", "MIL"],
     }],
-    2032: [{
-        nativeTeam: "MIL",
-        year: 2032
-    }],
+    2032: [],
     2033: [{
         nativeTeam: "MIL",
         year: 2033
@@ -728,6 +702,15 @@ export const AllNBAPicks: {[Key in NBATeamType] : {[Key in PickYearType] : PickT
           "positive",
           "MIL"
         ]
+    },{
+        nativeTeam: "NYK",
+        year: 2027,
+        history: [
+          "NYK",
+          "BRK",
+          "NOP"
+        ],
+        protection: "UP"
     }],
     2028: [{
         nativeTeam: "NOP",
@@ -736,6 +719,18 @@ export const AllNBAPicks: {[Key in NBATeamType] : {[Key in PickYearType] : PickT
     2029: [{
         nativeTeam: "NOP",
         year: 2029
+    },{
+        nativeTeam: "NBA",
+        year: 2029,
+        conditions: {
+          rank: "LF",
+          teams: [
+            "DAL",
+            "HOU",
+            "PHO"
+          ],
+          owner: "NOP"
+        }
     }],
     2030: [{
         nativeTeam: "NOP",

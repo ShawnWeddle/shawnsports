@@ -19,6 +19,7 @@ import { NHLstyleData } from "~/styles/NHLstyleData";
 import { MLVstyleData } from "~/styles/MLVstyleData";
 import { WNBAstyleData } from "~/styles/WNBAstyleData";
 import { PWHLstyleData } from "~/styles/PWHLstyleData";
+import { SPHLstyleData } from "~/styles/SPHLstyledata";
 import { F1styleData } from "~/data/F1/2026/F1styleData";
 
 import { AHLstyleData } from "~/styles/AHLstyleData";
@@ -28,6 +29,8 @@ import { driverToConstructor2026 } from "../F1/2026/F1data";
 import { getAHLafils, getECHLafils } from "~/utils/getHockeyAfils";
 import { getMLBParentTeam } from "~/utils/getBaseballArc";
 import { getNBAParentTeam } from "~/utils/getBasketballArc";
+import { nbaTeamsRanked } from "../NBA/NBAdata";
+import haversine from "~/utils/haversine";
 
 export const markerData = (input: LeagueTeamMapType): FullTeamInfoType => {
   const { league, team } = input;
@@ -196,6 +199,7 @@ export const markerData = (input: LeagueTeamMapType): FullTeamInfoType => {
       name = SPHLArenaData[team].name;
       coordinates.latitude = SPHLArenaData[team].coordinates.latitude;
       coordinates.longitude = SPHLArenaData[team].coordinates.longitude;
+      style = SPHLstyleData[team];
       text.long = location + " " + name;
       text.short = name;
       break;
@@ -258,4 +262,32 @@ export const markerData = (input: LeagueTeamMapType): FullTeamInfoType => {
     text,
     reverse,
   }
+}
+
+export const NBAdistances = () => {
+  const distances: {
+    name: string,
+    distance: number,
+  }[] = [];
+  for(let i=0; i<nbaTeamsRanked.length - 1; i++){
+    for(let j=i+1; j<nbaTeamsRanked.length; j++){
+      const t1 = nbaTeamsRanked[i];
+      const t2 = nbaTeamsRanked[j];
+      if(t1 && t2){
+        const d = haversine(
+          NBAArenaData[t1].coordinates.latitude,
+          NBAArenaData[t1].coordinates.longitude,
+          NBAArenaData[t2].coordinates.latitude,
+          NBAArenaData[t2].coordinates.longitude,
+        )
+        distances.push({
+          name: t1 + "-" + t2,
+          distance: d
+        });
+      }
+    }
+  }
+  console.log(distances.toSorted((a,b) => {
+    return a.distance < b.distance ? -1 : 1;
+  }));
 }

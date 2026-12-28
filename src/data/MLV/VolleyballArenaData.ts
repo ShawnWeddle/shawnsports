@@ -48,7 +48,7 @@ export const MLVArenaData: {[Key in MLVTeamType] : TeamInfoType} = {
       longitude: -117.877,
     },
     location: "Los Angeles",
-    name: "MLV",
+    name: "Thunder",
   },
   MIN: {
     coordinates: {
@@ -95,7 +95,7 @@ export const MLVArenaData: {[Key in MLVTeamType] : TeamInfoType} = {
       latitude: 38.847,
       longitude: -76.991
     },
-    location: "D.C.",
-    name: "MLV",
+    location: "DC",
+    name: "Flight",
   },
 }

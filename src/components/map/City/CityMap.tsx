@@ -3,6 +3,7 @@ import { Map, MapControls } from "~/components/ui/map";
 import { useMapContext } from "~/hooks/useMap";
 import CityMarkers from "./CityMarkers";
 import CityArc, { teamMinors } from "./CityArc";
+import CityCheck from "./CityCheck";
 
 const FullMap: React.FC = () => {
   const { mapState } = useMapContext();
@@ -20,6 +21,7 @@ const FullMap: React.FC = () => {
             showLocate
             showFullscreen
           />
+          <CityCheck />
           {teamMinors.map((list) => {
             return CityArc(list);
           })}

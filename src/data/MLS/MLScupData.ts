@@ -1,6 +1,7 @@
 import { type MLSCupType } from "~/types/ChampTypes";
 
 export const MLSCupData: MLSCupType[] = [
+  { year: 2025, winningTeam: "VAN", losingTeam: "NER", score: "1-0" },
   { year: 2025, winningTeam: "MIA", losingTeam: "VAN", score: "3-1" },
   { year: 2024, winningTeam: "LAG", losingTeam: "NYR", score: "2-1" },
   { year: 2023, winningTeam: "CLB", losingTeam: "LAF", score: "2-1" },

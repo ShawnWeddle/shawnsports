@@ -6,6 +6,7 @@ export const wnbaTeamsRanked = [
     "LVA",
     "PHO",
     "DAL",
+    "HOU",
     "MIN",
     "CHI",
     "IND",
@@ -13,7 +14,6 @@ export const wnbaTeamsRanked = [
     "TOR",
     "WAS",
     "NYL",
-    "CON"
 ] as const;
 
 export const wnbaTeamsAll = [

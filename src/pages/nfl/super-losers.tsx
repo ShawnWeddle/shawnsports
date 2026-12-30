@@ -1,7 +1,7 @@
 import MainPage from "~/components/Page/MainPage";
 import SuperLoserList from "~/components/NFL/SuperLoserList";
 import SuperMenList from "~/components/NFL/ManyMenList";
-import Canvas from "~/components/NFL/SuperLoserChart";
+import Canvas2 from "~/components/NFL/SuperLoserChart2";
 
 const SuperLosers = () => {
   return (
@@ -12,7 +12,7 @@ const SuperLosers = () => {
       pageMode="NFL"
       underPageMode="NFL_Super_Losers"
     >
-      {/* <Canvas /> */}
+      {/* <Canvas2 /> */}
       <SuperLoserList />
     </MainPage>
   );
